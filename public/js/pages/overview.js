@@ -45,8 +45,7 @@ function serviceStates(svc, infra) {
   };
 }
 
-const PILL_ICON = { ok: "check", warn: "clock", bad: "alert", neutral: "info" };
-const pill = ([text, tone]) => `<span class="pill pill-${tone}">${ico(PILL_ICON[tone])}${esc(text)}</span>`;
+const pill = ([text, tone]) => `<span class="svc-state svc-${tone}"><i aria-hidden="true"></i>${esc(text)}</span>`;
 const dot = (st) => (st ? `<i class="arch-dot dot-${st[1]}" title="${esc(st[0])}"></i>` : "");
 
 function archNode(icon, title, sub, st) {
@@ -63,7 +62,7 @@ function feed(events, showUser) {
 }
 
 export async function render(root) {
-  root.innerHTML = `<div class="page-head hero"><div><h1>Welcome, ${esc(session.me.name)}</h1><p class="lead">Your cloud storage and security in Azure, at a glance.</p></div></div><div id="ov" class="page-loading">Loading…</div>`;
+  root.innerHTML = `<div class="page-head"><div><h1>Welcome, ${esc(session.me.name)}</h1><p class="lead">Your cloud storage and security in Azure, at a glance.</p></div></div><div id="ov" class="page-loading">Loading…</div>`;
   const o = await api("/api/overview");
   const s = o.storage || {};
   const svc = o.services || {};
@@ -76,13 +75,13 @@ export async function render(root) {
   const cards = [
     stat("Files", s.fileCount ?? "—", { icon: "files", hint: s.error ? esc(s.error) : `${fmtSize(s.totalBytes)} stored` }),
     o.incidents
-      ? stat("Incidents", o.incidents.configured ? o.incidents.active : "—", { icon: "alert", tone: o.incidents.active ? "bad" : o.incidents.configured ? "ok" : "", hint: !o.incidents.configured ? "Sentinel not connected" : o.incidents.error ? esc(o.incidents.error) : `Active in Microsoft Sentinel${o.contained ? ` · ${o.contained} account${o.contained === 1 ? "" : "s"} contained` : ""}` })
+      ? stat("Incidents", o.incidents.configured ? o.incidents.active : "—", { icon: "alert", tone: o.incidents.active ? "bad" : o.incidents.configured ? "ok" : "", hint: !o.incidents.configured ? "Sentinel not connected" : o.incidents.error ? esc(o.incidents.error) : `active in Sentinel${o.contained ? ` · ${o.contained} account${o.contained === 1 ? "" : "s"} contained` : ""}` })
       : stat("Recently deleted", s.trashCount ?? 0, { icon: "history", hint: "Recoverable from the Recovery Center" }),
     o.pipeline
-      ? stat("Pipeline", o.pipeline.pending, { icon: "layers", tone: o.pipeline.quarantined || o.pipeline.failed ? "warn" : "", hint: `waiting · ${o.pipeline.quarantined} quarantined · ${o.pipeline.failed} failed` })
+      ? stat("Scan pipeline", o.pipeline.pending, { icon: "layers", tone: o.pipeline.quarantined || o.pipeline.failed ? "warn" : "", hint: `waiting · ${o.pipeline.quarantined} quarantined` })
       : stat("Malware scan", scanOn ? `${s.clean ?? 0} clean` : "Off", { icon: "shieldCheck", tone: scanOn ? (s.unverified ? "warn" : "ok") : "", hint: scanOn ? `${s.unverified ?? 0} not verified yet` : "Scanning is not enabled" }),
     inst
-      ? stat("Healthy instances", inst.total ? `${inst.healthy} / ${inst.total}` : "—", { icon: "activity", tone: !inst.total ? "" : inst.healthy < inst.total ? "warn" : "ok", hint: !inst.total ? "No heartbeats recorded yet" : inst.healthy < inst.total ? `${inst.total - inst.healthy} not reporting heartbeats` : "All application heartbeats OK" })
+      ? stat("VMs healthy", inst.total ? `${inst.healthy} / ${inst.total}` : "—", { icon: "activity", tone: !inst.total ? "" : inst.healthy < inst.total ? "warn" : "ok", hint: !inst.total ? "No heartbeats recorded yet" : inst.healthy < inst.total ? `${inst.total - inst.healthy} not reporting heartbeats` : "heartbeats OK" })
       : stat("Served by", esc(o.instance || "—"), { icon: "server", hint: "Instance that answered this page" }),
   ];
 

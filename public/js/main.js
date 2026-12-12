@@ -13,7 +13,7 @@ const PAGES = [
   { id: "infrastructure", group: "Cloud Operations", label: "Cloud Infrastructure", icon: "M4 5h16v6H4zM4 13h16v6H4zM8 8h.01M8 16h.01", perm: "infra.read", load: () => import("./pages/infrastructure.js") },
   { id: "monitoring", group: "Cloud Operations", label: "Monitoring & Analytics", icon: "M4 19V5M4 19h16M8 15l3-4 3 2 4-6", perm: "audit.read", load: () => import("./pages/monitoring.js") },
   { id: "access", group: "Administration", label: "Access Control", icon: "M16 11a4 4 0 10-8 0M4 21a8 8 0 0116 0", perm: "users.manage", load: () => import("./pages/access.js") },
-  { id: "settings", group: "Administration", label: "Settings", icon: "M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-2.9-1.2l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.7 1.7 0 003 15H3a2 2 0 010-4h.1A1.7 1.7 0 004.6 8.3l-.1-.1a2 2 0 112.8-2.8l.1.1A1.7 1.7 0 0010 4.3V4a2 2 0 014 0v.1a1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V11a1.7 1.7 0 001.6 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z", load: () => import("./pages/settings.js") },
+  { id: "settings", group: "Administration", nav: false, label: "Settings", icon: "M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-2.9-1.2l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.7 1.7 0 003 15H3a2 2 0 010-4h.1A1.7 1.7 0 004.6 8.3l-.1-.1a2 2 0 112.8-2.8l.1.1A1.7 1.7 0 0010 4.3V4a2 2 0 014 0v.1a1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V11a1.7 1.7 0 001.6 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z", load: () => import("./pages/settings.js") },
 ];
 
 const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -26,12 +26,8 @@ function allowedPages() {
 function renderNav() {
   const nav = $("#nav");
   let html = "";
-  let group = "";
-  for (const p of allowedPages()) {
-    if (p.group !== group) {
-      group = p.group;
-      html += `<div class="nav-section" role="presentation">${esc(group)}</div>`;
-    }
+  // Settings is opened from the user menu (top right), not the sidebar.
+  for (const p of allowedPages().filter((x) => x.nav !== false)) {
     html += `<a href="#/${p.id}" data-page="${p.id}">${icon(p.icon)}<span>${esc(p.label)}</span></a>`;
   }
   nav.innerHTML = html;

@@ -44,12 +44,17 @@ export async function render(root) {
         <div class="table-frame"><div id="list">${loading(4)}</div></div>
         <p class="muted small" id="listFoot"></p>
       </section>
-      <aside class="card side-panel" id="panel" aria-label="File details" hidden></aside>
+      <div class="modal-backdrop" id="panelBackdrop" hidden></div>
+      <aside class="card side-panel file-modal" id="panel" role="dialog" aria-modal="true" aria-label="File details" hidden></aside>
     </div>
     <section class="card">
       <h2>Recently deleted</h2>
       <div id="trash">${loading(1)}</div>
     </section>`;
+
+  // The details popup lives on <body> so no page card can be layered above it.
+  const panelEl = $("#panel", root), backdropEl = $("#panelBackdrop", root);
+  document.body.append(backdropEl, panelEl);
 
   // Global search (header) links here as #/files?q=<name>.
   const hq = new URLSearchParams(location.hash.split("?")[1] || "").get("q");
@@ -128,7 +133,8 @@ export async function render(root) {
   // ---------- side panel (Preview / Details) ----------
   function closePanel() {
     st.sel = null;
-    $("#panel", root).hidden = true;
+    panelEl.hidden = true;
+    backdropEl.hidden = true;
     $("#layout", root).classList.remove("with-panel");
     $$("#list tr.is-selected", root).forEach((r) => r.classList.remove("is-selected"));
   }
@@ -140,8 +146,11 @@ export async function render(root) {
     renderPanel(f);
   }
   function renderPanel(f) {
-    const panel = $("#panel", root);
+    const panel = panelEl;
+    const opening = panel.hidden;
     panel.hidden = false;
+    backdropEl.hidden = false;
+    if (opening) setTimeout(() => panel.querySelector("[data-pact=close]")?.focus(), 0);
     $("#layout", root).classList.add("with-panel");
     panel.innerHTML = `
       <div class="panel-head">${fileIcon(f.name)}<h2 title="${esc(f.name)}">${esc(f.name)}</h2><button class="icon-btn" data-pact="close" aria-label="Close details">${ico("x")}</button></div>
@@ -169,7 +178,7 @@ export async function render(root) {
     </dl>`;
   async function panelPreview(f) {
     const seq = ++st.seq;
-    const body = $("#pbody", root);
+    const body = $("#pbody", panelEl);
     const kind = previewOf(f.name);
     body.innerHTML = `<div class="panel-preview" id="pp">${kind ? '<div class="note">Loading preview…</div>' : `<div class="note">${fileIcon(f.name, true)}<p>No inline preview for this file type.</p></div>`}</div>${infoRows(f)}`;
     if (!kind) return;
@@ -181,8 +190,8 @@ export async function render(root) {
         const text = await r.text();
         html = `<pre></pre>`;
         if (seq !== st.seq) return;
-        $("#pp", root).innerHTML = html;
-        $("#pp pre", root).textContent = text.slice(0, 4000);
+        $("#pp", panelEl).innerHTML = html;
+        $("#pp pre", panelEl).textContent = text.slice(0, 4000);
         return;
       }
       const l = await api(`/api/link/${enc(f.id)}?purpose=preview`);
@@ -191,14 +200,14 @@ export async function render(root) {
         : kind === "pdf" ? `<iframe src="${src}" title="${esc(f.name)}"></iframe>`
         : kind === "video" ? `<video src="${src}" controls muted></video>`
         : `<audio src="${src}" controls></audio>`;
-      if (seq === st.seq) $("#pp", root).innerHTML = html;
+      if (seq === st.seq) $("#pp", panelEl).innerHTML = html;
     } catch (err) {
-      if (seq === st.seq) $("#pp", root).innerHTML = `<div class="note">${esc(err.message)}</div>`;
+      if (seq === st.seq) $("#pp", panelEl).innerHTML = `<div class="note">${esc(err.message)}</div>`;
     }
   }
   async function panelDetails(f) {
     const seq = ++st.seq;
-    const body = $("#pbody", root);
+    const body = $("#pbody", panelEl);
     body.innerHTML = loading(4);
     try {
       const info = await api(`/api/files/${enc(f.id)}/details`);
@@ -218,7 +227,7 @@ export async function render(root) {
       if (seq === st.seq) body.innerHTML = `<div class="error-panel"><p>${esc(err.message)}</p></div>`;
     }
   }
-  $("#panel", root).addEventListener("click", (e) => {
+  panelEl.addEventListener("click", (e) => {
     const f = byId(st.sel);
     const tab = e.target.closest("[data-tab]");
     if (tab && f) { st.tab = tab.dataset.tab; renderPanel(f); return; }
@@ -464,5 +473,9 @@ export async function render(root) {
   }
 
   await load();
-  return () => clearTimeout(st.timer);
+  // The file details open as a popup: Escape or a click outside closes it.
+  backdropEl.addEventListener("click", () => closePanel());
+  const onKey = (e) => { if (e.key === "Escape" && st.sel && !document.querySelector("dialog[open]")) closePanel(); };
+  document.addEventListener("keydown", onKey);
+  return () => { clearTimeout(st.timer); document.removeEventListener("keydown", onKey); panelEl.remove(); backdropEl.remove(); };
 }

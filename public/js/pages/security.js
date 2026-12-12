@@ -1,6 +1,6 @@
 // File Security Center: Defender for Storage scan results and pipeline events.
 // Every number comes from the scan records the app stores (no sample data).
-import { $, $$, api, esc, stat, fmtDate, fmtTime, scanStatus, empty, sourceNote, loading, ico } from "../core.js";
+import { $, $$, api, esc, badge, fmtDate, fmtTime, scanStatus, empty, sourceNote, loading, ico } from "../core.js";
 import { activityList } from "./overview.js";
 
 const ACTION = { clean: "Released", quarantined: "Quarantined", pending: "Waiting for scan", failed: "Blocked (not scanned)" };
@@ -68,11 +68,11 @@ export async function render(root) {
       { label: "Scan failed", value: failed, color: "#8a99b6" },
     ];
     body.innerHTML = `
-      <div class="stats">
-        ${stat("Files scanned", clean + threats, { icon: "shield" })}
-        ${stat("Threats detected", threats, { icon: "bug", tone: threats ? "bad" : "" })}
-        ${stat("Waiting or failed", pending + failed, { icon: "lock", tone: failed ? "warn" : "", hint: failed ? `${failed} never released` : "" })}
-        ${stat("Files clean", clean, { icon: "check", tone: "ok" })}
+      <div class="strip">
+        <div>${ico("shield")}<div><small>Files scanned</small><strong>${clean + threats}</strong><small>by Defender for Storage</small></div></div>
+        <div>${ico("bug")}<div><small>Threats detected</small><strong>${threats}${threats ? ` ${badge("quarantined", "bad")}` : ""}</strong><small>moved to the quarantine container</small></div></div>
+        <div>${ico("clock")}<div><small>Waiting or failed</small><strong>${pending + failed}${failed ? ` ${badge(`${failed} failed`, "warn")}` : ""}</strong><small>${failed ? "failed files are never released" : "released once scanned clean"}</small></div></div>
+        <div>${ico("shieldCheck")}<div><small>Files clean</small><strong>${clean}</strong><small>released to their owners</small></div></div>
       </div>
       <div class="sec-layout">
         <section class="card"><h2>File protection workflow</h2>
@@ -92,14 +92,14 @@ export async function render(root) {
           </div>
         </section>
       </div>
-      <div class="sec-layout" style="margin-top:1.2rem">
+      <div class="md" style="margin-top:1rem">
         <section class="card"><div class="card-head"><h2>Recent scan results</h2><span class="muted small">${data.records.length} record${data.records.length === 1 ? "" : "s"}</span></div>
           ${data.records.length ? `<div class="table-frame"><table class="table" id="scanTable"><thead><tr><th>Time</th><th>File</th><th>Result</th><th>Action</th></tr></thead><tbody>${data.records.map((r) => `<tr class="selectable" data-path="${esc(r.path)}"><td>${fmtDate(r.scanFinishedAt || r.uploadedAt)}</td><td><div class="fname">${ico("file")}<span title="${esc(r.path)}">${esc(r.name)}</span></div></td><td>${scanStatus(r.status)}${r.threats?.length ? `<div class="small bad-text">${esc(r.threats.join(", "))}</div>` : ""}</td><td>${esc(ACTION[r.status] || r.status)}</td></tr>`).join("")}</tbody></table></div>` : empty("No scans yet")}
           ${sourceNote("Source: scan results delivered by Microsoft Defender for Storage through Azure Event Grid, stored in the shared state table.")}
         </section>
-        <section class="card" id="detail"></section>
+        <aside class="card md-panel" id="detail"></aside>
       </div>
-      <section class="card" style="margin-top:1.2rem"><h2>Pipeline events</h2>${activityList(data.events, { showUser: false })}</section>`;
+      <details class="more card" style="margin-top:1rem"><summary>Pipeline events (${data.events.length})</summary>${activityList(data.events, { showUser: false })}</details>`;
     $("#scanTable", root)?.addEventListener("click", (e) => {
       const tr = e.target.closest("tr[data-path]");
       if (tr) { selected = tr.dataset.path; renderDetail(); }

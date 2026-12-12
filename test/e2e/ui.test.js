@@ -66,8 +66,8 @@ test("Nimbus Vault UI", { timeout: 300_000 }, async (t) => {
     await page.locator("#connStatus.conn-ok").waitFor();
   });
 
-  await t.test("administrators see all ten pages in the navigation", async () => {
-    assert.equal(await page.locator("#nav a").count(), 10);
+  await t.test("administrators see nine pages in the navigation (Settings is in the user menu)", async () => {
+    assert.equal(await page.locator("#nav a").count(), 9);
   });
 
   await t.test("upload several files with progress", async () => {
@@ -223,7 +223,7 @@ test("Nimbus Vault UI", { timeout: 300_000 }, async (t) => {
     await p2.click("#loginBtn");
     await p2.locator("#view h1", { hasText: "Welcome" }).waitFor();
     const pages = await p2.locator("#nav a").evaluateAll((as) => as.map((a) => a.dataset.page));
-    assert.deepEqual(pages, ["overview", "files", "recovery", "settings"]);
+    assert.deepEqual(pages, ["overview", "files", "recovery"]);
     await p2.goto(`${srv.baseUrl}/#/access`);
     await p2.waitForURL("**/#/overview");
     await p2.click("#nav a[data-page=files]");

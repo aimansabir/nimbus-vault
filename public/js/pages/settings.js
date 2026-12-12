@@ -45,7 +45,7 @@ export async function render(root) {
         <div class="set-group"><h3>Account details</h3><p class="muted">Basic information for your current user account.</p>
           ${row("Account ID", "Stable identifier used for file ownership.", `<span class="value-box mono">${esc(u.key)}</span> <button class="icon-btn" id="copyId" aria-label="Copy account ID" title="Copy">${ico("copy")}</button>`)}
           ${row("Display name", "", `<span class="value-box">${esc(u.name)}</span>`)}
-          ${row("Sign-in method", "", `<span class="value-box">${esc(u.provider === "local" ? "Local account (password hash in Azure Key Vault)" : u.provider)}</span>`)}
+          ${row("Sign-in method", "", `<span class="value-box">${esc(u.provider === "local" ? "Local account (scrypt-hashed password)" : u.provider)}</span>`)}
           ${row("Roles", "", `<div class="pill-row">${u.roles.map((r) => badge(ROLE_LABEL[r] || r, r === "admin" ? "info" : "neutral")).join("")}</div>`)}
         </div>
         <div class="set-group"><h3>Permissions</h3><p class="muted">The effective permissions granted to your account. The server checks them on every request.</p>
