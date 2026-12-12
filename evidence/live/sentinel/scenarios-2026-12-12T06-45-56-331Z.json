@@ -1,0 +1,22 @@
+{
+  "app": "nimbus-za72kel7.eastasia.cloudapp.azure.com",
+  "triggered": [
+    {
+      "at": "2026-12-12T06:46:05.478Z",
+      "scenario": "session",
+      "what": "created and signed in as test user nv-scenario-user-1797057956331 (role: user)",
+      "user": "local:nv-scenario-user-1797057956331"
+    },
+    {
+      "at": "2026-12-12T06:46:05.784Z",
+      "scenario": "malware",
+      "what": "EICAR test string uploaded as nv-scenario-eicar-1797057956331.txt (status: pending-scan)",
+      "file": "users/48b0936d5b97d87d/nv-scenario-eicar-1797057956331.txt"
+    },
+    {
+      "at": "2026-12-12T06:46:38.293Z",
+      "scenario": "malware",
+      "what": "QUARANTINED after ~30 s (\"Malicious\")"
+    }
+  ]
+}

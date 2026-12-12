@@ -1,0 +1,683 @@
+{
+  "meta": {
+    "target": "https://nimbus-za72kel7.eastasia.cloudapp.azure.com",
+    "intervalMs": 250,
+    "timeoutMs": 2000,
+    "startedAt": "2026-12-12T02:23:49.523Z",
+    "insecureTls": false
+  },
+  "marks": [],
+  "summary": {
+    "samples": 224,
+    "succeeded": 222,
+    "failed": 2,
+    "availabilityPercent": 99.107,
+    "intervalMs": 250,
+    "resolutionNote": "Recovery times are measured at the polling interval (250 ms); the true value lies within ±250 ms.",
+    "outages": [
+      {
+        "start": 1797042389552,
+        "failedRequests": 1,
+        "lastOkBefore": 1797042388478,
+        "instanceBefore": "vm-nimbus-2",
+        "end": 1797042391561,
+        "durationMs": 2009,
+        "instanceAfter": "vm-nimbus-2"
+      },
+      {
+        "start": 1797042392642,
+        "failedRequests": 1,
+        "lastOkBefore": 1797042391561,
+        "instanceBefore": "vm-nimbus-2",
+        "end": 1797042394657,
+        "durationMs": 2015,
+        "instanceAfter": "vm-nimbus-2"
+      }
+    ],
+    "longestOutageMs": 2015,
+    "switches": [
+      {
+        "t": 1797042230869,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042231949,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042233034,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042234079,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042235118,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042237226,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042238271,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042239330,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042240385,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042242532,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042243594,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042244650,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042245717,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042246781,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042248889,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042249980,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042251078,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042252198,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042253291,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042254383,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042255451,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042256490,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042257578,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042258641,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042259689,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042260771,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042261828,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042262881,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042263953,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042265012,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042266088,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042267153,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042268201,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042269243,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042270285,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042271334,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042272379,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042273437,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042275525,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042277636,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042278700,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042279757,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042280841,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042281909,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042286107,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042287246,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042288280,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042290357,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042291477,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042292516,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042293595,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042296856,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042297906,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042299023,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042300058,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042301095,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042302147,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042303188,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042304256,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042305309,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042306373,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042307466,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042308526,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042309584,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042311643,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042312710,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042313760,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042314810,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042315850,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042316897,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042317972,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042319011,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042320048,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042321103,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042322156,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042323209,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042324249,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042325299,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042326343,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042327397,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042328640,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042329672,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042330743,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042332922,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042333981,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042335006,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042337076,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042338203,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042340307,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042341333,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042342378,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042344525,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042345598,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042346664,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042347719,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042348815,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042350908,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042351950,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042353033,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042354096,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042355148,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042357246,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042358285,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042360392,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042361435,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042362493,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042364636,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042365678,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042366737,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042367793,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042368870,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042369913,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042370984,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042372057,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042373159,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042374208,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042376341,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042378463,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042380772,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042381821,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042382920,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042384131,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042385313,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042386365,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      },
+      {
+        "t": 1797042387420,
+        "from": "vm-nimbus-2",
+        "to": "vm-nimbus-1"
+      },
+      {
+        "t": 1797042388478,
+        "from": "vm-nimbus-1",
+        "to": "vm-nimbus-2"
+      }
+    ],
+    "perInstance": {
+      "vm-nimbus-2": 148,
+      "vm-nimbus-1": 74
+    },
+    "latency": {
+      "p50": 1054.506,
+      "p95": 1126.3,
+      "p99": 1239.221,
+      "max": 1337.57
+    },
+    "start": 1797042229529,
+    "end": 1797042469223
+  }
+}

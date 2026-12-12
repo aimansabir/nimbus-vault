@@ -178,6 +178,7 @@ test("SOAR: playbook messages via the queue, approvals for disruptive actions", 
 
   await t.test("'suspend' waits for an administrator", async () => {
     messages.push(msg("m5", { v: 1, action: "suspend", user: "local:bob", rule: "Mass deletion" }));
+    messages.push(msg("m5b", { v: 1, action: "suspend", user: "local:bob", rule: "Mass deletion (second incident)" }));
     await srv.soar.pollOnce();
     const a = (await ava.get("/api/security/actions")).body.actions.find((x) => x.id === "q:m5");
     assert.equal(a.status, "awaiting-approval");
@@ -189,6 +190,9 @@ test("SOAR: playbook messages via the queue, approvals for disruptive actions", 
     assert.ok(await eventually(async () => (await bob.get("/api/files")).status === 403));
     const again = await admin.post(`/api/security/actions/${encodeURIComponent("q:m5")}/decision`, { json: { decision: "approve" } });
     assert.equal(again.status, 409, "cannot be decided twice");
+    const dup = (await ava.get("/api/security/actions")).body.actions.find((x) => x.id === "q:m5b");
+    assert.equal(dup.status, "superseded", "a duplicate suspension for the same account no longer waits for approval");
+    assert.equal(dup.decidedBy, "local:tester");
   });
 
   await t.test("analysts can recommend; admins restore access", async () => {

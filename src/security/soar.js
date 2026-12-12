@@ -168,6 +168,15 @@ function createSoar({ config, store, users, activity, logger, sentinel, queueCli
     else next = { ...row, status: "rejected", result: "Rejected by an administrator." };
     next = { ...next, decidedBy: admin.key, decidedAt: new Date().toISOString(), note: String(note || "").slice(0, 500) };
     await store.update(TABLE, { ...next, partitionKey: PK, rowKey }, row.etag);
+    // Once a suspension is approved, any other suspension still waiting for the
+    // same account is a duplicate (one per Sentinel incident): close it too.
+    if (decision === "approve" && row.action === "suspend") {
+      for (const r of await store.list(TABLE, PK, { limit: 1000 })) {
+        if (r.rowKey !== rowKey && r.user === row.user && r.action === "suspend" && r.status === "awaiting-approval") {
+          await mutate(store, TABLE, PK, r.rowKey, (cur) => ({ ...cur, status: "superseded", result: "Account already suspended by an earlier approval.", decidedBy: admin.key, decidedAt: next.decidedAt })).catch(() => {});
+        }
+      }
+    }
     log({ outcome: "success", detail: `${admin.key} ${decision}d ${row.action} for ${row.user}` });
     return next;
   }

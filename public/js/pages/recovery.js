@@ -79,8 +79,10 @@ export async function render(root) {
       <div class="prow"><span>Versions kept</span><span>${esc(t.versionCount ?? 0)}</span></div>
       ${can("files.any") ? `<div class="prow"><span>Location</span><span class="mono small">${esc(t.id.split("/").slice(0, -1).join("/") || "/")}</span></div>` : ""}
       <div class="pact"><button class="btn btn-primary" id="restore">${ico("history")} Restore file</button></div>`;
-    $("#restore", box).addEventListener("click", async () => {
-      try { await api(`/api/trash/${enc(t.id)}/recover`, { method: "POST" }); toast(`${t.name} restored`, "ok"); await load(); } catch (err) { toast(err.message, "err"); }
+    $("#restore", box).addEventListener("click", async (e) => {
+      const btn = e.currentTarget; // currentTarget is cleared once the handler awaits
+      btn.disabled = true;
+      try { await api(`/api/trash/${enc(t.id)}/recover`, { method: "POST" }); toast(`${t.name} restored`, "ok"); sel = null; await load(); } catch (err) { toast(err.message, "err"); btn.disabled = false; }
     });
   }
 
@@ -97,7 +99,8 @@ export async function render(root) {
         : empty("No versions recorded", "Versions appear after a file is overwritten.");
       $$("[data-restore]", out).forEach((b) => b.addEventListener("click", async () => {
         if (!(await confirmDialog({ title: "Restore this version?", text: "The selected version becomes the current file. The current content is kept as an older version.", confirm: "Restore", tone: "primary" }))) return;
-        try { await api(`/api/files/${enc(id)}/versions/${enc(b.dataset.restore)}/restore`, { method: "POST" }); toast("Version restored", "ok"); versions(); } catch (err) { toast(err.message, "err"); }
+        b.disabled = true;
+        try { await api(`/api/files/${enc(id)}/versions/${enc(b.dataset.restore)}/restore`, { method: "POST" }); toast("Version restored", "ok"); versions(); } catch (err) { toast(err.message, "err"); b.disabled = false; }
       }));
     } catch (err) { out.innerHTML = `<p class="bad-text">${esc(err.message)}</p>`; }
   }

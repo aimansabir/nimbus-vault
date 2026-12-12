@@ -66,8 +66,12 @@ export async function render(root) {
   if (status?.features.recoveryMode && $(".upload-card", root)) $(".upload-card", root).innerHTML = `<p class="banner-inline warn">Recovery mode is on: uploads are disabled. Files below are read from the replica.</p>`;
 
   async function load() {
+    // Fetch the file list and the recently-deleted list together so both update at once.
+    const q = st.all ? "?scope=all" : "";
+    const filesReq = api(`/api/files${q}`), trashReq = api(`/api/trash${q}`);
+    trashReq.catch(() => {}); // handled below
     try {
-      const data = await api(`/api/files${st.all ? "?scope=all" : ""}`);
+      const data = await filesReq;
       st.files = data.files;
       st.pipeline = data.pipeline || [];
       if (st.sel && !byId(st.sel)) closePanel();
@@ -77,7 +81,7 @@ export async function render(root) {
       $("#list", root).innerHTML = `<div class="error-panel"><p>${esc(err.message)}</p></div>`;
     }
     try {
-      const t = await api(`/api/trash${st.all ? "?scope=all" : ""}`);
+      const t = await trashReq;
       st.trash = t.items;
       renderTrash(t);
     } catch (err) {
