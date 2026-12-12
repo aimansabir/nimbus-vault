@@ -1,0 +1,33 @@
+# /etc/systemd/system/nimbus-vault.service
+[Unit]
+Description=Nimbus Vault web application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nimbus
+Group=nimbus
+WorkingDirectory=/opt/nimbus-vault/current
+EnvironmentFile=/etc/nimbus-vault/app.env
+Environment=PORT=3000
+# On stop: /health/ready returns 503 at once, then the process waits so the
+# load balancer probe (5 s interval, 2 failures) takes this VM out first.
+Environment=SHUTDOWN_DRAIN_MS=12000
+ExecStart=/usr/local/bin/node server.js
+Restart=always
+RestartSec=3
+TimeoutStopSec=30
+# hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/nimbus-vault
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target

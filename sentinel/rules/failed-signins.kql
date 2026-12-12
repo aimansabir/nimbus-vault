@@ -1,0 +1,12 @@
+// Nimbus Vault - Repeated failed sign-ins (password guessing)
+// Data: NimbusVaultEvents_CL. Local accounts only (Entra ID sign-ins are
+// protected and logged by Entra ID itself - use the SigninLogs connector).
+// Threshold: DEMO 5 failures per 10 minutes from one IP. REALISTIC 20.
+// SOAR: notify only (the app already locks an account after 10 failures).
+let threshold = 5; // DEMO value - infra/modules/sentinel.bicep replaces it
+let window = 10m;
+NimbusVaultEvents_CL
+| where TimeGenerated > ago(window)
+| where EventType == "login" and Outcome == "failure"
+| summarize Failures = count(), Accounts = dcount(UserId), TargetedAccounts = make_set(UserId, 20), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by ClientIp
+| where Failures >= threshold

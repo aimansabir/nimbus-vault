@@ -1,0 +1,4 @@
+tier,storage_per_gb_month,read_per_10k,minimum_days
+Hot,higher,lowest,0
+Cool,lower,higher,30
+Cold,lower still,higher still,90

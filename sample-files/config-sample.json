@@ -1,0 +1,6 @@
+{
+  "app": "Nimbus Vault",
+  "container": "uploads",
+  "sasMinutes": 15,
+  "publicAccess": false
+}

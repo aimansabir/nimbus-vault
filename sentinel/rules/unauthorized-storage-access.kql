@@ -1,0 +1,21 @@
+// Nimbus Vault - Unauthorized requests against the storage account
+// Data: StorageBlobLogs (diagnostic settings on the blob service).
+// Catches requests that BYPASS the app: expired/forged SAS links, guessing
+// container URLs, identities without the right role.
+// Threshold: DEMO 10 denied requests per 15 minutes from one IP. REALISTIC 100.
+// SOAR: notify only - blocking IPs automatically is deliberately NOT done.
+let threshold = 10; // DEMO value - infra/modules/sentinel.bicep replaces it
+let window = 15m;
+StorageBlobLogs
+| where TimeGenerated > ago(window)
+// StatusCode is a STRING column. Anonymous requests to an account with public
+// access disabled are refused with 409 (PublicAccessNotPermitted), not 403.
+| extend Status = toint(StatusCode)
+| where Status in (401, 403) or (AuthenticationType == "Anonymous" and Status == 409)
+// Ignore the app's own privacy self-check (src/storage.js). The tag can be
+// spoofed, but only to hide anonymous requests that were REFUSED anyway.
+| where not(AuthenticationType == "Anonymous" and UserAgentHeader == "nimbus-vault-privacy-self-check")
+| extend ClientIp = tostring(split(CallerIpAddress, ":")[0])
+| summarize Denied = count(), Operations = make_set(OperationName, 10), AuthTypes = make_set(AuthenticationType, 5), Statuses = make_set(StatusText, 5), SampleUri = any(Uri), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by ClientIp, AccountName
+| where Denied >= threshold
+| extend SampleUri = tostring(split(SampleUri, "?")[0]) // never keep SAS query strings

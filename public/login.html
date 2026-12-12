@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in · Nimbus Vault</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 40'%3E%3Cpath d='M15.6 33.2h-4a6.9 6.9 0 0 1-.4-13.8A11.6 11.6 0 0 1 33.6 16a8.2 8.2 0 0 1 4.6 15.4' fill='none' stroke='%233f86f0' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='24.5' cy='27.5' r='6.6' fill='%237ea6f2'/%3E%3Ccircle cx='24.5' cy='27.5' r='2.2' fill='none' stroke='%231d3a73' stroke-width='1.6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="login.js" defer></script>
+</head>
+<body class="login-page">
+  <aside class="login-art" aria-hidden="true">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 48 40" aria-hidden="true"><defs><linearGradient id="nvc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cc4ff"/><stop offset="1" stop-color="#3f86f0"/></linearGradient><radialGradient id="nvd" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#c9dcff"/><stop offset="1" stop-color="#7ea6f2"/></radialGradient></defs>
+        <path d="M15.6 33.2h-4a6.9 6.9 0 0 1-.4-13.8A11.6 11.6 0 0 1 33.6 16a8.2 8.2 0 0 1 4.6 15.4" fill="none" stroke="url(#nvc)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="24.5" cy="27.5" r="6.4" fill="url(#nvd)" stroke="#dbe8ff" stroke-width=".9"/>
+        <g stroke="#2b4f93" stroke-linecap="round" fill="none"><circle cx="24.5" cy="27.5" r="2.1" stroke-width="1.3"/><path d="M21.2 24.2l1.5 1.5M27.8 24.2l-1.5 1.5M21.2 30.8l1.5-1.5M27.8 30.8l-1.5-1.5" stroke-width="1.4"/></g>
+        <g fill="#e8f0ff"><circle cx="24.5" cy="21.6" r=".55"/><circle cx="24.5" cy="33.4" r=".55"/><circle cx="18.6" cy="27.5" r=".55"/><circle cx="30.4" cy="27.5" r=".55"/></g></svg>
+      <span>Nimbus Vault</span>
+    </div>
+
+    <svg class="diagram" viewBox="0 0 520 440" role="presentation">
+      <defs>
+        <radialGradient id="hubGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4f86ff" stop-opacity=".45" /><stop offset="1" stop-color="#4f86ff" stop-opacity="0" /></radialGradient>
+        <linearGradient id="hubFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f62e0" /><stop offset="1" stop-color="#5b3fd6" /></linearGradient>
+      </defs>
+      <circle class="ring-dash" cx="260" cy="222" r="205" />
+      <circle class="orbit" cx="260" cy="222" r="158" />
+      <circle class="ring" cx="260" cy="222" r="92" />
+      <line class="spoke" x1="260" y1="222" x2="260" y2="64" style="animation-delay:-0.0s" />
+      <line class="spoke" x1="260" y1="222" x2="410" y2="173" style="animation-delay:-0.6s" />
+      <line class="spoke" x1="260" y1="222" x2="353" y2="350" style="animation-delay:-1.2s" />
+      <line class="spoke" x1="260" y1="222" x2="167" y2="350" style="animation-delay:-1.8s" />
+      <line class="spoke" x1="260" y1="222" x2="110" y2="173" style="animation-delay:-2.4s" />
+      <circle cx="260" cy="222" r="110" fill="url(#hubGlow)" />
+      <g class="hub">
+        <circle cx="260" cy="222" r="56" fill="url(#hubFill)" />
+        <path transform="translate(-2 -6)" d="M238 240h46a13 13 0 0 0 2-25.8A18.5 18.5 0 0 0 250.1 219 10.4 10.4 0 0 0 238 240z" />
+        <text x="260" y="258">Azure</text>
+      </g>
+      <g class="node n1"><rect x="192" y="38" width="136" height="52" rx="12" /><circle class="dot" cx="208" cy="64" r="4" /><text x="220" y="61">Network</text><text class="sub" x="220" y="77">Load Balancer</text></g>
+      <g class="node n2"><rect x="342" y="147" width="136" height="52" rx="12" /><circle class="dot" cx="358" cy="173" r="4" /><text x="370" y="170">Security</text><text class="sub" x="370" y="186">Defender · Sentinel</text></g>
+      <g class="node n3"><rect x="285" y="324" width="136" height="52" rx="12" /><circle class="dot" cx="301" cy="350" r="4" /><text x="313" y="347">Recovery</text><text class="sub" x="313" y="363">Versions · Soft delete</text></g>
+      <g class="node n4"><rect x="99" y="324" width="136" height="52" rx="12" /><circle class="dot" cx="115" cy="350" r="4" /><text x="127" y="347">Storage</text><text class="sub" x="127" y="363">Blob · Table</text></g>
+      <g class="node n5"><rect x="42" y="147" width="136" height="52" rx="12" /><circle class="dot" cx="58" cy="173" r="4" /><text x="70" y="170">Compute</text><text class="sub" x="70" y="186">2 Linux VMs</text></g>
+    </svg>
+
+    <div>
+      <h2>Built for cloud resilience.</h2>
+      <p>Secure storage. High availability. Automated protection.</p>
+    </div>
+  </aside>
+
+  <section class="login-panel">
+    <main class="login-card">
+      <p class="login-eyebrow">Cloud workspace</p>
+      <h1>Welcome back.</h1>
+      <p class="muted">Sign in to your Nimbus Vault workspace.</p>
+      <a class="btn btn-primary" id="msLogin" href="/auth/login" hidden>Sign in with Microsoft</a>
+      <form id="loginForm" hidden novalidate>
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" placeholder="Enter your username" required />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+        <button class="btn btn-primary" id="loginBtn" type="submit">Sign in</button>
+      </form>
+      <div class="login-error" id="loginError" role="alert" hidden></div>
+      <p class="login-foot">Powered by Microsoft Azure</p>
+    </main>
+  </section>
+</body>
+</html>

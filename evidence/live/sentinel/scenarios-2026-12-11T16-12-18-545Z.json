@@ -1,0 +1,16 @@
+{
+  "app": "localhost:3000",
+  "triggered": [
+    {
+      "at": "2026-12-11T16:12:22.977Z",
+      "scenario": "session",
+      "what": "created and signed in as test user nv-scenario-user-1797005538545 (role: user)",
+      "user": "local:nv-scenario-user-1797005538545"
+    },
+    {
+      "at": "2026-12-11T16:12:33.096Z",
+      "scenario": "storage",
+      "what": "14 anonymous requests to Blob Storage refused ({\"409\":14})"
+    }
+  ]
+}

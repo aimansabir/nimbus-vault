@@ -1,0 +1,16 @@
+run,sizeLabel,bytes,iteration,uploadStatus,uploadMs,uploadMBps,linkMs,downloadVia,downloadStatus,downloadMs,downloadMBps,integrityOk,listMs
+bench-mxi4jc1c,64KB,65536,0,201,15.3,4.1,6.3,SAS (direct from Blob),200,5.8,10.68,true,8.1
+bench-mxi4jc1c,64KB,65536,1,201,11.4,5.46,4.7,SAS (direct from Blob),200,4.8,13.05,true,8
+bench-mxi4jc1c,64KB,65536,2,201,10,6.24,4.1,SAS (direct from Blob),200,4,15.82,true,7.5
+bench-mxi4jc1c,64KB,65536,3,201,9.6,6.51,5.4,SAS (direct from Blob),200,4.1,15.09,true,7.1
+bench-mxi4jc1c,64KB,65536,4,201,10.1,6.19,3.2,SAS (direct from Blob),200,3,21.11,true,6.8
+bench-mxi4jc1c,1MB,1048576,0,201,26.5,37.79,4,SAS (direct from Blob),200,8.4,118.73,true,8.6
+bench-mxi4jc1c,1MB,1048576,1,201,24.4,41.05,3.3,SAS (direct from Blob),200,7.6,131.13,true,7.6
+bench-mxi4jc1c,1MB,1048576,2,201,26.9,37.23,3.9,SAS (direct from Blob),200,7.4,134.39,true,9.3
+bench-mxi4jc1c,1MB,1048576,3,201,23,43.48,3.7,SAS (direct from Blob),200,9.8,102.21,true,7.8
+bench-mxi4jc1c,1MB,1048576,4,201,27.6,36.23,3.8,SAS (direct from Blob),200,7.6,130.83,true,8.1
+bench-mxi4jc1c,4MB,4194304,0,201,72.5,55.15,4.9,SAS (direct from Blob),200,22.8,175.52,true,9.5
+bench-mxi4jc1c,4MB,4194304,1,201,73.2,54.62,7.9,SAS (direct from Blob),200,25.2,158.58,true,12
+bench-mxi4jc1c,4MB,4194304,2,201,74,54.04,3.7,SAS (direct from Blob),200,52,76.85,true,8.7
+bench-mxi4jc1c,4MB,4194304,3,201,74.1,53.97,5.2,SAS (direct from Blob),200,52.6,76.09,true,13.9
+bench-mxi4jc1c,4MB,4194304,4,201,70.2,57.01,3.9,SAS (direct from Blob),200,27.6,145.17,true,8.7

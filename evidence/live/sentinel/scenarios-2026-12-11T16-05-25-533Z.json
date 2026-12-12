@@ -1,0 +1,11 @@
+{
+  "app": "nimbus-za72kel7.eastasia.cloudapp.azure.com",
+  "triggered": [
+    {
+      "at": "2026-12-11T16:05:29.947Z",
+      "scenario": "failed",
+      "what": "7 failed sign-ins (HTTP 401)",
+      "user": "local:nv-scenario-attacker-1797005125533"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "kind": "LOCAL app + REAL Azure Storage (live storage evidence; VMs/load balancer not involved)",
+  "app": "localhost:3000",
+  "storage": "stnimbusza72kel7m7.blob.core.windows.net",
+  "startedAt": "2026-12-11T12:57:06.792Z",
+  "insecureTls": false,
+  "passed": true,
+  "steps": [
+    {
+      "step": "GET /health/live",
+      "ok": true,
+      "ms": 41,
+      "detail": ""
+    },
+    {
+      "step": "GET /health/ready",
+      "ok": true,
+      "ms": 150,
+      "detail": ""
+    },
+    {
+      "step": "load balancer spreads new connections",
+      "ok": true,
+      "ms": 36,
+      "detail": "instances: node-325bda×20"
+    },
+    {
+      "step": "sign in",
+      "ok": true,
+      "ms": 628,
+      "detail": ""
+    },
+    {
+      "step": "GET /api/status",
+      "ok": true,
+      "ms": 594,
+      "detail": "profile task4, version 3.0.0"
+    },
+    {
+      "step": "upload nv-verify-1796993826792.txt (98361 bytes)",
+      "ok": true,
+      "ms": 739,
+      "detail": "stored"
+    },
+    {
+      "step": "malware scan finished (or scanning off)",
+      "ok": true,
+      "ms": 439,
+      "detail": "scan status: not-scanned after 0 s"
+    },
+    {
+      "step": "download through issued link – SHA-256 matches",
+      "ok": true,
+      "ms": 1023,
+      "detail": "via sas, https://stnimbusza72kel7m7.blob.core.windows.net, sha256 0d1ac20f87391e07…"
+    },
+    {
+      "step": "upload a second version",
+      "ok": true,
+      "ms": 451,
+      "detail": ""
+    },
+    {
+      "step": "restore version 1 – SHA-256 matches the original",
+      "ok": true,
+      "ms": 1793,
+      "detail": ""
+    },
+    {
+      "step": "delete the test file – it is recoverable",
+      "ok": true,
+      "ms": 599,
+      "detail": ""
+    }
+  ]
+}

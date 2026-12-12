@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.jpg binary
+*.zip binary
+# Files that run on the Linux VMs must keep LF line endings.
+infra/vm/* text eol=lf
+*.sh text eol=lf

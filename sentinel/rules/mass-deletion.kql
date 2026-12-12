@@ -1,0 +1,14 @@
+// Nimbus Vault - Mass deletion by one account (possible ransomware / sabotage)
+// Data: NimbusVaultEvents_CL.
+// Threshold: DEMO 8 deletions per 10 minutes. REALISTIC 50.
+// SOAR: High -> RESTRICT immediately and request SUSPENSION (admin approval).
+// Deleted files stay recoverable through versioning/soft delete (Recovery Center).
+let threshold = 8; // DEMO value - infra/modules/sentinel.bicep replaces it
+let window = 10m;
+NimbusVaultEvents_CL
+| where TimeGenerated > ago(window)
+| where EventType == "delete" and Outcome == "success"
+| where UserId startswith "local:" or UserId startswith "entra:"
+| summarize Deletions = count(), Files = make_set(FileId, 20), Ips = make_set(ClientIp, 10), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by UserId
+| where Deletions >= threshold
+| extend ClientIp = tostring(Ips[0])

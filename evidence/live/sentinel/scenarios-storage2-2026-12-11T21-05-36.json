@@ -1,0 +1,9 @@
+{
+    "triggered":  [
+                      {
+                          "scenario":  "storage",
+                          "what":  "14 anonymous container-list requests, status codes 409x14 (after the self-check exclusion was deployed)",
+                          "at":  "2026-12-11T16:05:36.1537629Z"
+                      }
+                  ]
+}

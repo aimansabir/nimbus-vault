@@ -1,0 +1,11 @@
+[Unit]
+Description=Fetch the shared TLS certificate from Key Vault (managed identity)
+Wants=network-online.target
+After=network-online.target
+Before=nginx.service
+[Service]
+Type=oneshot
+ExecStart=-/usr/local/bin/nimbus-vault-update --tls-only
+TimeoutStartSec=60
+[Install]
+WantedBy=multi-user.target

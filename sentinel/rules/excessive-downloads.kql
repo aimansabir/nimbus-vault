@@ -1,0 +1,14 @@
+// Nimbus Vault - Excessive downloads / link creation by one account
+// Data: NimbusVaultEvents_CL (structured security events sent by the app).
+// Threshold: DEMO 15 per 10 minutes. REALISTIC 200 per 10 minutes (tune to your
+// users' normal behaviour after a week of baseline data).
+// SOAR: Medium -> playbook RESTRICTS the account (no new links, no deletes).
+let threshold = 15; // DEMO value - infra/modules/sentinel.bicep replaces it
+let window = 10m;
+NimbusVaultEvents_CL
+| where TimeGenerated > ago(window)
+| where EventType in ("download", "share-link") and Outcome == "success"
+| where UserId startswith "local:" or UserId startswith "entra:"
+| summarize Downloads = count(), DistinctFiles = dcount(FileId), Ips = make_set(ClientIp, 10), Instances = make_set(Instance, 5), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by UserId
+| where Downloads >= threshold
+| extend ClientIp = tostring(Ips[0])

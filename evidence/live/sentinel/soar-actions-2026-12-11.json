@@ -1,0 +1,52 @@
+[
+    {
+        "requestedAt":  "2026-12-11T16:48:04.599Z",
+        "incident":  "13",
+        "rule":  "Nimbus Vault - excessive downloads by one account",
+        "action":  "restrict",
+        "status":  "applied",
+        "user":  "local:nv-scenario-user-1797007273149",
+        "requestedBy":  "playbook",
+        "result":  "New SAS links and destructive operations blocked for this account."
+    },
+    {
+        "requestedAt":  "2026-12-11T16:53:05.400Z",
+        "incident":  "14",
+        "rule":  "Nimbus Vault - mass deletion by one account",
+        "action":  "restrict",
+        "status":  "applied",
+        "user":  "local:nv-scenario-user-1797007273149",
+        "requestedBy":  "playbook",
+        "result":  "New SAS links and destructive operations blocked for this account."
+    },
+    {
+        "requestedAt":  "2026-12-11T16:53:09.426Z",
+        "incident":  "14",
+        "rule":  "Nimbus Vault - mass deletion by one account",
+        "action":  "suspend",
+        "status":  "awaiting-approval",
+        "user":  "local:nv-scenario-user-1797007273149",
+        "requestedBy":  "playbook",
+        "result":  "Suspension requires administrator approval."
+    },
+    {
+        "requestedAt":  "2026-12-11T17:40:25.283Z",
+        "incident":  "15",
+        "rule":  "Nimbus Vault - malware uploaded (correlated with uploader)",
+        "action":  "restrict",
+        "status":  "applied",
+        "user":  "local:nv-scenario-user-1797010411014",
+        "requestedBy":  "playbook",
+        "result":  "New SAS links and destructive operations blocked for this account."
+    },
+    {
+        "requestedAt":  "2026-12-11T17:40:25.342Z",
+        "incident":  "15",
+        "rule":  "Nimbus Vault - malware uploaded (correlated with uploader)",
+        "action":  "suspend",
+        "status":  "awaiting-approval",
+        "user":  "local:nv-scenario-user-1797010411014",
+        "requestedBy":  "playbook",
+        "result":  "Suspension requires administrator approval."
+    }
+]

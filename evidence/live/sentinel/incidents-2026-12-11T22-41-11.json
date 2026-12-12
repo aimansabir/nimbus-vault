@@ -1,0 +1,122 @@
+[
+    {
+        "Number":  1,
+        "Created":  "2026-12-11T14:37:25.7845613Z",
+        "Severity":  "Medium",
+        "Status":  "New",
+        "Title":  "Nimbus Vault - unauthorized requests to the storage account",
+        "DelayFromTrigger":  ""
+    },
+    {
+        "Number":  2,
+        "Created":  "2026-12-11T14:44:14.0651844Z",
+        "Severity":  "High",
+        "Status":  "New",
+        "Title":  "Nimbus Vault - storage accessed with account key, key-signed SAS or anonymously",
+        "DelayFromTrigger":  ""
+    },
+    {
+        "Number":  3,
+        "Created":  "2026-12-11T14:49:21.0781372Z",
+        "Severity":  "High",
+        "Status":  "New",
+        "Title":  "Nimbus Vault - storage accessed with account key, key-signed SAS or anonymously",
+        "DelayFromTrigger":  ""
+    },
+    {
+        "Number":  4,
+        "Created":  "2026-12-11T14:55:00.4766667Z",
+        "Severity":  "High",
+        "Status":  "New",
+        "Title":  "Nimbus Vault - storage accessed with account key, key-signed SAS or anonymously",
+        "DelayFromTrigger":  ""
+    },
+    {
+        "Number":  5,
+        "Created":  "2026-12-11T14:59:58.7Z",
+        "Severity":  "High",
+        "Status":  "New",
+        "Title":  "Nimbus Vault - storage accessed with account key, key-signed SAS or anonymously",
+        "DelayFromTrigger":  ""
+    },
+    {
+        "Number":  6,
+        "Created":  "2026-12-11T15:32:38.19Z",
+        "Severity":  "High",
+        "Status":  "New",
+        "Title":  "Nimbus Vault - storage accessed with account key, key-signed SAS or anonymously",
+        "DelayFromTrigger":  ""
+    },
+    {
+        "Number":  7,
+        "Created":  "2026-12-11T15:34:12.1162607Z",
+        "Severity":  "High",
+        "Status":  "New",
+        "Title":  "Nimbus Vault - storage accessed with account key, key-signed SAS or anonymously",
+        "DelayFromTrigger":  ""
+    },
+    {
+        "Number":  8,
+        "Created":  "2026-12-11T15:37:35.7933333Z",
+        "Severity":  "High",
+        "Status":  "New",
+        "Title":  "Nimbus Vault - storage accessed with account key, key-signed SAS or anonymously",
+        "DelayFromTrigger":  ""
+    },
+    {
+        "Number":  9,
+        "Created":  "2026-12-11T16:12:25.5333333Z",
+        "Severity":  "Medium",
+        "Status":  "New",
+        "Title":  "Nimbus Vault - repeated failed sign-ins from one IP",
+        "DelayFromTrigger":  ""
+    },
+    {
+        "Number":  10,
+        "Created":  "2026-12-11T16:12:30.46Z",
+        "Severity":  "Medium",
+        "Status":  "New",
+        "Title":  "Nimbus Vault - unauthorized requests to the storage account",
+        "DelayFromTrigger":  ""
+    },
+    {
+        "Number":  11,
+        "Created":  "2026-12-11T16:22:34.06Z",
+        "Severity":  "Medium",
+        "Status":  "New",
+        "Title":  "Nimbus Vault - unauthorized requests to the storage account",
+        "DelayFromTrigger":  ""
+    },
+    {
+        "Number":  12,
+        "Created":  "2026-12-11T16:42:30.78Z",
+        "Severity":  "Medium",
+        "Status":  "New",
+        "Title":  "Nimbus Vault - unauthorized requests to the storage account",
+        "DelayFromTrigger":  ""
+    },
+    {
+        "Number":  13,
+        "Created":  "2026-12-11T16:47:40.04Z",
+        "Severity":  "Medium",
+        "Status":  "New",
+        "Title":  "Nimbus Vault - excessive downloads by one account",
+        "DelayFromTrigger":  ""
+    },
+    {
+        "Number":  14,
+        "Created":  "2026-12-11T16:52:44.92Z",
+        "Severity":  "High",
+        "Status":  "New",
+        "Title":  "Nimbus Vault - mass deletion by one account",
+        "DelayFromTrigger":  ""
+    },
+    {
+        "Number":  15,
+        "Created":  "2026-12-11T17:40:00.4333333Z",
+        "Severity":  "High",
+        "Status":  "New",
+        "Title":  "Nimbus Vault - malware uploaded (correlated with uploader)",
+        "DelayFromTrigger":  ""
+    }
+]

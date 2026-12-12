@@ -1,0 +1,63 @@
+#cloud-config
+# Rendered by infra/modules/virtual-machines.bicep - placeholders __LIKE_THIS__.
+package_update: true
+packages: [nginx, python3, curl, openssl, ca-certificates]
+
+users:
+  - default
+  - name: nimbus
+    system: true
+    shell: /usr/sbin/nologin
+    homedir: /var/lib/nimbus-vault
+
+swap:
+  filename: /swapfile
+  size: 1073741824   # 1 GB of headroom for npm ci
+
+write_files:
+  - path: /etc/nimbus-vault/app.env
+    permissions: '0640'
+    owner: root:root
+    encoding: b64
+    content: __APP_ENV_B64__
+  - path: /etc/nimbus-vault/deploy.env
+    permissions: '0600'
+    owner: root:root
+    encoding: b64
+    content: __DEPLOY_ENV_B64__
+  - path: /etc/systemd/system/nimbus-vault.service
+    encoding: b64
+    content: __SERVICE_B64__
+  - path: /etc/nginx/sites-available/nimbus-vault
+    encoding: b64
+    content: __NGINX_B64__
+  - path: /usr/local/bin/nimbus-vault-update
+    permissions: '0755'
+    encoding: b64
+    content: __UPDATE_B64__
+  - path: /etc/systemd/system/nimbus-tls.service
+    content: |
+      [Unit]
+      Description=Fetch the shared TLS certificate from Key Vault (managed identity)
+      Wants=network-online.target
+      After=network-online.target
+      Before=nginx.service
+      [Service]
+      Type=oneshot
+      ExecStart=-/usr/local/bin/nimbus-vault-update --tls-only
+      TimeoutStartSec=60
+      [Install]
+      WantedBy=multi-user.target
+
+runcmd:
+  - set -e
+  # Node.js 22 LTS from nodejs.org, checked against the published SHA-256 list
+  - cd /tmp && NODE_V=$(curl -sf https://nodejs.org/dist/latest-v22.x/SHASUMS256.txt | grep -oE 'node-v22\.[0-9]+\.[0-9]+-linux-x64\.tar\.xz' | head -1)
+  - cd /tmp && curl -sfO "https://nodejs.org/dist/latest-v22.x/${NODE_V}" && curl -sf https://nodejs.org/dist/latest-v22.x/SHASUMS256.txt | grep " ${NODE_V}$" | sha256sum -c -
+  - tar -xJf "/tmp/${NODE_V}" -C /usr/local --strip-components=1 && rm -f "/tmp/${NODE_V}"
+  - mkdir -p /opt/nimbus-vault/releases /var/lib/nimbus-vault && chown nimbus:nimbus /var/lib/nimbus-vault
+  - chgrp nimbus /etc/nimbus-vault/app.env
+  - rm -f /etc/nginx/sites-enabled/default && ln -sf /etc/nginx/sites-available/nimbus-vault /etc/nginx/sites-enabled/nimbus-vault
+  - systemctl daemon-reload && systemctl enable nimbus-vault nimbus-tls
+  # first install: wait (up to 60 min) for the deploy script to upload the package
+  - systemd-run --unit nimbus-first-deploy bash -c 'for i in $(seq 1 120); do /usr/local/bin/nimbus-vault-update && exit 0; sleep 30; done; exit 1'

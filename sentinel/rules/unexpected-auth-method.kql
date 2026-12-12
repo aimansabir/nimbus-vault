@@ -1,0 +1,18 @@
+// Nimbus Vault - Storage accessed with an unexpected authentication method
+// Data: StorageBlobLogs.
+// Expected: OAuth (managed identities) and DelegationSas (links the app signs).
+// Unexpected: AccountKey, service SAS signed with the account key, Anonymous.
+// Any successful use means someone holds the account key or public access was
+// enabled - investigate even a single event (threshold 0 in both profiles).
+// SOAR: notify; an administrator decides on key rotation (never automatic).
+StorageBlobLogs
+| where TimeGenerated > ago(15m)
+| where AuthenticationType in ("AccountKey", "SAS", "Anonymous")
+| where toint(StatusCode) < 400 // StatusCode is a STRING column
+| extend ClientIp = tostring(split(CallerIpAddress, ":")[0])
+// Azure's own platform calls (storage resource provider during deployments,
+// Event Grid checking the dead-letter container) arrive from its internal
+// 10.0.0.0/24 range with a service SAS. Seen live on 2026-12-11. The app's
+// VNet is 10.20.0.0/16, so the VMs are NOT excluded by this line.
+| where not(ipv4_is_in_range(ClientIp, "10.0.0.0/24"))
+| summarize Requests = count(), Operations = make_set(OperationName, 10), UserAgents = make_set(UserAgentHeader, 5), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by ClientIp, AuthenticationType, AccountName

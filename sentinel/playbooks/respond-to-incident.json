@@ -1,0 +1,202 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "$connections": {
+      "type": "Object",
+      "defaultValue": {}
+    },
+    "queueUrl": {
+      "type": "String",
+      "defaultValue": ""
+    },
+    "identityId": {
+      "type": "String",
+      "defaultValue": ""
+    }
+  },
+  "triggers": {
+    "Microsoft_Sentinel_incident": {
+      "type": "ApiConnectionWebhook",
+      "inputs": {
+        "host": {
+          "connection": {
+            "name": "@parameters('$connections')['azuresentinel']['connectionId']"
+          }
+        },
+        "body": {
+          "callback_url": "@{listCallbackUrl()}"
+        },
+        "path": "/incident-creation"
+      }
+    }
+  },
+  "actions": {
+    "Get_accounts": {
+      "type": "ApiConnection",
+      "runAfter": {},
+      "inputs": {
+        "host": {
+          "connection": {
+            "name": "@parameters('$connections')['azuresentinel']['connectionId']"
+          }
+        },
+        "method": "post",
+        "path": "/entities/account",
+        "body": "@triggerBody()?['object']?['properties']?['relatedEntities']"
+      }
+    },
+    "Incident_number": {
+      "type": "Compose",
+      "runAfter": {
+        "Get_accounts": [
+          "Succeeded"
+        ]
+      },
+      "inputs": "@string(triggerBody()?['object']?['properties']?['incidentNumber'])"
+    },
+    "For_each_account": {
+      "type": "Foreach",
+      "runAfter": {
+        "Incident_number": [
+          "Succeeded"
+        ]
+      },
+      "foreach": "@body('Get_accounts')?['Accounts']",
+      "runtimeConfiguration": {
+        "concurrency": {
+          "repetitions": 1
+        }
+      },
+      "actions": {
+        "Restrict_message": {
+          "type": "Compose",
+          "runAfter": {},
+          "inputs": {
+            "v": 1,
+            "action": "restrict",
+            "user": "@{items('For_each_account')?['Name']}",
+            "incident": "@{outputs('Incident_number')}",
+            "rule": "@{triggerBody()?['object']?['properties']?['title']}",
+            "severity": "@{triggerBody()?['object']?['properties']?['severity']}",
+            "reason": "Sentinel incident @{outputs('Incident_number')}"
+          }
+        },
+        "Queue_restrict": {
+          "type": "Http",
+          "runAfter": {
+            "Restrict_message": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "method": "POST",
+            "uri": "@parameters('queueUrl')",
+            "headers": {
+              "x-ms-version": "2021-12-02",
+              "Content-Type": "application/xml"
+            },
+            "body": "<QueueMessage><MessageText>@{base64(string(outputs('Restrict_message')))}</MessageText></QueueMessage>",
+            "authentication": {
+              "type": "ManagedServiceIdentity",
+              "identity": "@parameters('identityId')",
+              "audience": "https://storage.azure.com/"
+            },
+            "retryPolicy": {
+              "type": "exponential",
+              "count": 4,
+              "interval": "PT10S"
+            }
+          }
+        },
+        "If_high_severity": {
+          "type": "If",
+          "runAfter": {
+            "Queue_restrict": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerBody()?['object']?['properties']?['severity']",
+                  "High"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Suspend_message": {
+              "type": "Compose",
+              "runAfter": {},
+              "inputs": {
+                "v": 1,
+                "action": "suspend",
+                "user": "@{items('For_each_account')?['Name']}",
+                "incident": "@{outputs('Incident_number')}",
+                "rule": "@{triggerBody()?['object']?['properties']?['title']}",
+                "severity": "High",
+                "reason": "High-severity Sentinel incident - suspension needs administrator approval"
+              }
+            },
+            "Queue_suspension_request": {
+              "type": "Http",
+              "runAfter": {
+                "Suspend_message": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "method": "POST",
+                "uri": "@parameters('queueUrl')",
+                "headers": {
+                  "x-ms-version": "2021-12-02",
+                  "Content-Type": "application/xml"
+                },
+                "body": "<QueueMessage><MessageText>@{base64(string(outputs('Suspend_message')))}</MessageText></QueueMessage>",
+                "authentication": {
+                  "type": "ManagedServiceIdentity",
+                  "identity": "@parameters('identityId')",
+                  "audience": "https://storage.azure.com/"
+                },
+                "retryPolicy": {
+                  "type": "exponential",
+                  "count": 4,
+                  "interval": "PT10S"
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "Comment_on_incident": {
+      "type": "ApiConnection",
+      "runAfter": {
+        "For_each_account": [
+          "Succeeded",
+          "Failed",
+          "Skipped"
+        ]
+      },
+      "inputs": {
+        "host": {
+          "connection": {
+            "name": "@parameters('$connections')['azuresentinel']['connectionId']"
+          }
+        },
+        "method": "post",
+        "path": "/Incidents/Comment",
+        "body": {
+          "incidentArmId": "@triggerBody()?['object']?['id']",
+          "message": "<p>Nimbus Vault playbook: @{length(coalesce(body('Get_accounts')?['Accounts'], json('[]')))} account(s) queued for RESTRICTION. @{if(equals(triggerBody()?['object']?['properties']?['severity'], 'High'), 'Suspension requested - waiting for an administrator in Nimbus Vault (Security Incidents page).', 'No suspension requested (severity below High).')} IP addresses are not blocked automatically. Existing SAS links stay valid until they expire.</p>"
+        }
+      }
+    }
+  },
+  "outputs": {}
+}

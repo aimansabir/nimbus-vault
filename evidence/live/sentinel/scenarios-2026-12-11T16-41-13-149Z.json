@@ -1,0 +1,34 @@
+{
+  "app": "nimbus-za72kel7.eastasia.cloudapp.azure.com",
+  "triggered": [
+    {
+      "at": "2026-12-11T16:41:23.479Z",
+      "scenario": "session",
+      "what": "created and signed in as test user nv-scenario-user-1797007273149 (role: user)",
+      "user": "local:nv-scenario-user-1797007273149"
+    },
+    {
+      "at": "2026-12-11T16:42:02.687Z",
+      "scenario": "downloads",
+      "what": "18 download links issued for one file",
+      "file": "users/fd7be1ef678a6e02/nv-scenario-downloads-1797007273149.txt"
+    },
+    {
+      "at": "2026-12-11T16:42:40.580Z",
+      "scenario": "deletion",
+      "what": "10 test files deleted (recoverable from Recently deleted)",
+      "files": 10
+    },
+    {
+      "at": "2026-12-11T16:42:40.979Z",
+      "scenario": "malware",
+      "what": "EICAR test string uploaded as nv-scenario-eicar-1797007273149.txt (status: pending-scan)",
+      "file": "users/fd7be1ef678a6e02/nv-scenario-eicar-1797007273149.txt"
+    },
+    {
+      "at": "2026-12-11T16:43:14.304Z",
+      "scenario": "malware",
+      "what": "QUARANTINED after ~30 s (\"Malicious\")"
+    }
+  ]
+}

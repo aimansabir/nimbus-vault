@@ -1,0 +1,29 @@
+{
+  "rules": [
+    {
+      "enabled": true,
+      "name": "uploads-current-to-cool-after-30-days",
+      "type": "Lifecycle",
+      "definition": {
+        "filters": { "blobTypes": ["blockBlob"], "prefixMatch": ["uploads/"] },
+        "actions": {
+          "baseBlob": { "tierToCool": { "daysAfterModificationGreaterThan": 30 } }
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "name": "uploads-old-versions-cool-then-delete",
+      "type": "Lifecycle",
+      "definition": {
+        "filters": { "blobTypes": ["blockBlob"], "prefixMatch": ["uploads/"] },
+        "actions": {
+          "version": {
+            "tierToCool": { "daysAfterCreationGreaterThan": 30 },
+            "delete": { "daysAfterCreationGreaterThan": 90 }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "blob-app",
+  "version": "3.0.0",
+  "description": "Nimbus Vault — secure file upload/download on Azure Blob Storage",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "azurite": "node scripts/azurite.js",
+    "hash-password": "node scripts/hash-password.js",
+    "check": "node scripts/check-syntax.js",
+    "test": "node --test --test-concurrency=1 \"test/unit/**/*.test.js\" \"test/mock/**/*.test.js\" \"test/emulator/**/*.test.js\"",
+    "test:unit": "node --test \"test/unit/**/*.test.js\"",
+    "test:mock": "node --test \"test/mock/**/*.test.js\"",
+    "test:emulator": "node --test --test-concurrency=1 \"test/emulator/**/*.test.js\"",
+    "test:e2e": "node --test \"test/e2e/**/*.test.js\"",
+    "test:live": "node --test \"test/live/**/*.test.js\"",
+    "verify:azure": "node scripts/verify-azure.js",
+    "audit:prod": "npm audit --omit=dev",
+    "samples": "node scripts/make-samples.js",
+    "verify:live": "node scripts/verify-live.js",
+    "dr:drill": "node scripts/dr-drill.js",
+    "build:functions": "node scripts/build-functions.js",
+    "test:functions": "node --test test/mock/functions-worker.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@azure/data-tables": "^13.3.2",
+    "@azure/identity": "^4.14.1",
+    "@azure/keyvault-secrets": "^4.12.0",
+    "@azure/msal-node": "^7.2.4",
+    "@azure/storage-blob": "^12.34.0",
+    "@azure/storage-queue": "^12.32.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "acme-client": "^5.4.0",
+    "azurite": "^3.38.0",
+    "playwright-core": "^1.65.2"
+  }
+}

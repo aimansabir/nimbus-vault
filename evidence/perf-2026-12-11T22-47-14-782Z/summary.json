@@ -1,0 +1,547 @@
+{
+  "kind": "LIVE measurement through the Azure Load Balancer",
+  "app": "nimbus-za72kel7.eastasia.cloudapp.azure.com",
+  "concurrency": 96,
+  "steadySeconds": 120,
+  "vmTakenOut": "vm-nimbus-2",
+  "workload": [
+    "/login.html",
+    "/styles.css",
+    "/js/main.js",
+    "/api/instance",
+    "/health/ready"
+  ],
+  "client": "one laptop (single network path)",
+  "phases": {
+    "dual": {
+      "window": {
+        "start": "2026-12-11T22:47:36.350Z",
+        "end": "2026-12-11T22:49:36.353Z"
+      },
+      "requests": 29896,
+      "seconds": 120,
+      "throughputRps": 249.2,
+      "p50ms": 344.1,
+      "p95ms": 691.4,
+      "p99ms": 1044.8,
+      "maxMs": 2101.1,
+      "errors": 0,
+      "errorRatePct": 0,
+      "status": {
+        "200": 29896
+      },
+      "servedBy": {
+        "vm-nimbus-2": 14827,
+        "vm-nimbus-1": 15069
+      },
+      "vm": {
+        "vm-nimbus-1": {
+          "minutes": 1,
+          "cpuAvgPct": 2.7,
+          "cpuMaxPct": 3.4,
+          "netOutMBPerMin": 13,
+          "cpuCreditsRemaining": 257.6
+        },
+        "vm-nimbus-2": {
+          "minutes": 1,
+          "cpuAvgPct": 3.2,
+          "cpuMaxPct": 4.06,
+          "netOutMBPerMin": 15.3,
+          "cpuCreditsRemaining": 257.5
+        }
+      }
+    },
+    "stopping": {
+      "window": {
+        "start": "2026-12-11T22:49:36.353Z",
+        "end": "2026-12-11T22:50:29.470Z"
+      },
+      "requests": 12538,
+      "seconds": 53,
+      "throughputRps": 236.7,
+      "p50ms": 344,
+      "p95ms": 707.4,
+      "p99ms": 1060.2,
+      "maxMs": 5086.4,
+      "errors": 88,
+      "errorRatePct": 0.7,
+      "status": {
+        "200": 12450,
+        "503": 1,
+        "ECONNRESET": 40,
+        "ECONNREFUSED": 47
+      },
+      "servedBy": {
+        "vm-nimbus-2": 458,
+        "vm-nimbus-1": 11993
+      }
+    },
+    "single": {
+      "window": {
+        "start": "2026-12-11T22:50:29.470Z",
+        "end": "2026-12-11T22:52:29.472Z"
+      },
+      "requests": 29864,
+      "seconds": 120,
+      "throughputRps": 249.1,
+      "p50ms": 344,
+      "p95ms": 691.1,
+      "p99ms": 1043.3,
+      "maxMs": 2106.8,
+      "errors": 0,
+      "errorRatePct": 0,
+      "status": {
+        "200": 29864
+      },
+      "servedBy": {
+        "vm-nimbus-1": 29864
+      },
+      "vm": {
+        "vm-nimbus-1": {
+          "minutes": 1,
+          "cpuAvgPct": 10.9,
+          "cpuMaxPct": 11.2,
+          "netOutMBPerMin": 87.7,
+          "cpuCreditsRemaining": 258.3
+        },
+        "vm-nimbus-2": {
+          "minutes": 0,
+          "cpuAvgPct": null,
+          "cpuMaxPct": null,
+          "netOutMBPerMin": null,
+          "cpuCreditsRemaining": 0
+        }
+      }
+    },
+    "starting": {
+      "window": {
+        "start": "2026-12-11T22:52:29.473Z",
+        "end": "2026-12-11T22:53:16.049Z"
+      },
+      "requests": 11604,
+      "seconds": 46,
+      "throughputRps": 249.6,
+      "p50ms": 343.7,
+      "p95ms": 691.6,
+      "p99ms": 1042.4,
+      "maxMs": 1463.3,
+      "errors": 0,
+      "errorRatePct": 0,
+      "status": {
+        "200": 11604
+      },
+      "servedBy": {
+        "vm-nimbus-1": 10501,
+        "vm-nimbus-2": 1103
+      }
+    },
+    "dual-after": {
+      "window": {
+        "start": "2026-12-11T22:53:16.049Z",
+        "end": "2026-12-11T22:55:16.051Z"
+      },
+      "requests": 29915,
+      "seconds": 120,
+      "throughputRps": 249.5,
+      "p50ms": 343.7,
+      "p95ms": 691.1,
+      "p99ms": 1041.8,
+      "maxMs": 1814.7,
+      "errors": 0,
+      "errorRatePct": 0,
+      "status": {
+        "200": 29915
+      },
+      "servedBy": {
+        "vm-nimbus-1": 15221,
+        "vm-nimbus-2": 14694
+      },
+      "vm": {
+        "vm-nimbus-1": {
+          "minutes": 0,
+          "cpuAvgPct": null,
+          "cpuMaxPct": null,
+          "netOutMBPerMin": 76.5,
+          "cpuCreditsRemaining": 0
+        },
+        "vm-nimbus-2": {
+          "minutes": 1,
+          "cpuAvgPct": 16.5,
+          "cpuMaxPct": 23.86,
+          "netOutMBPerMin": 0,
+          "cpuCreditsRemaining": 0
+        }
+      }
+    }
+  },
+  "rawMetrics": {
+    "vm-nimbus-1": {
+      "Network In Total": [
+        {
+          "t": "2026-12-11T22:47:00Z",
+          "avg": 699805,
+          "max": 699805,
+          "total": 699805
+        },
+        {
+          "t": "2026-12-11T22:48:00Z",
+          "avg": 906136,
+          "max": 906136,
+          "total": 906136
+        },
+        {
+          "t": "2026-12-11T22:49:00Z",
+          "avg": 2831119,
+          "max": 2831119,
+          "total": 2831119
+        },
+        {
+          "t": "2026-12-11T22:50:00Z",
+          "avg": 2828556,
+          "max": 2828556,
+          "total": 2828556
+        },
+        {
+          "t": "2026-12-11T22:51:00Z",
+          "avg": 5085872,
+          "max": 5085872,
+          "total": 5085872
+        },
+        {
+          "t": "2026-12-11T22:52:00Z",
+          "avg": 5493863,
+          "max": 5493863,
+          "total": 5493863
+        },
+        {
+          "t": "2026-12-11T22:53:00Z",
+          "avg": 5518819,
+          "max": 5518819,
+          "total": 5518819
+        },
+        {
+          "t": "2026-12-11T22:54:00Z",
+          "avg": 4340531,
+          "max": 4340531,
+          "total": 4340531
+        },
+        {
+          "t": "2026-12-11T22:55:00Z",
+          "avg": 2899779,
+          "max": 2899779,
+          "total": 2899779
+        }
+      ],
+      "Network Out Total": [
+        {
+          "t": "2026-12-11T22:47:00Z",
+          "avg": 10238550,
+          "max": 10238550,
+          "total": 10238550
+        },
+        {
+          "t": "2026-12-11T22:48:00Z",
+          "avg": 12964868,
+          "max": 12964868,
+          "total": 12964868
+        },
+        {
+          "t": "2026-12-11T22:49:00Z",
+          "avg": 49489289,
+          "max": 49489289,
+          "total": 49489289
+        },
+        {
+          "t": "2026-12-11T22:50:00Z",
+          "avg": 49566824,
+          "max": 49566824,
+          "total": 49566824
+        },
+        {
+          "t": "2026-12-11T22:51:00Z",
+          "avg": 87678077,
+          "max": 87678077,
+          "total": 87678077
+        },
+        {
+          "t": "2026-12-11T22:52:00Z",
+          "avg": 97836620,
+          "max": 97836620,
+          "total": 97836620
+        },
+        {
+          "t": "2026-12-11T22:53:00Z",
+          "avg": 97382459,
+          "max": 97382459,
+          "total": 97382459
+        },
+        {
+          "t": "2026-12-11T22:54:00Z",
+          "avg": 76515996,
+          "max": 76515996,
+          "total": 76515996
+        },
+        {
+          "t": "2026-12-11T22:55:00Z",
+          "avg": 50414020,
+          "max": 50414020,
+          "total": 50414020
+        }
+      ],
+      "Percentage CPU": [
+        {
+          "t": "2026-12-11T22:47:00Z",
+          "avg": 2.19,
+          "max": 2.73,
+          "total": 4.38
+        },
+        {
+          "t": "2026-12-11T22:48:00Z",
+          "avg": 2.71,
+          "max": 3.4,
+          "total": 5.42
+        },
+        {
+          "t": "2026-12-11T22:49:00Z",
+          "avg": 6.27,
+          "max": 6.62,
+          "total": 12.54
+        },
+        {
+          "t": "2026-12-11T22:50:00Z",
+          "avg": 6.15,
+          "max": 6.15,
+          "total": 12.3
+        },
+        {
+          "t": "2026-12-11T22:51:00Z",
+          "avg": 10.87,
+          "max": 11.2,
+          "total": 21.74
+        },
+        {
+          "t": "2026-12-11T22:52:00Z",
+          "avg": 11.105,
+          "max": 11.17,
+          "total": 22.21
+        },
+        {
+          "t": "2026-12-11T22:53:00Z",
+          "avg": 11.05,
+          "max": 11.07,
+          "total": 22.1
+        }
+      ],
+      "CPU Credits Remaining": [
+        {
+          "t": "2026-12-11T22:47:00Z",
+          "avg": 257.23,
+          "max": 257.23,
+          "total": 257.23
+        },
+        {
+          "t": "2026-12-11T22:48:00Z",
+          "avg": 257.57,
+          "max": 257.57,
+          "total": 257.57
+        },
+        {
+          "t": "2026-12-11T22:49:00Z",
+          "avg": 257.83,
+          "max": 257.83,
+          "total": 257.83
+        },
+        {
+          "t": "2026-12-11T22:50:00Z",
+          "avg": 258.1,
+          "max": 258.1,
+          "total": 258.1
+        },
+        {
+          "t": "2026-12-11T22:51:00Z",
+          "avg": 258.26,
+          "max": 258.26,
+          "total": 258.26
+        },
+        {
+          "t": "2026-12-11T22:52:00Z",
+          "avg": 258.42,
+          "max": 258.42,
+          "total": 258.42
+        },
+        {
+          "t": "2026-12-11T22:53:00Z",
+          "avg": 258.58,
+          "max": 258.58,
+          "total": 258.58
+        },
+        {
+          "t": "2026-12-11T22:54:00Z",
+          "avg": null,
+          "max": 0,
+          "total": 0
+        },
+        {
+          "t": "2026-12-11T22:55:00Z",
+          "avg": null,
+          "max": 0,
+          "total": 0
+        }
+      ]
+    },
+    "vm-nimbus-2": {
+      "Network In Total": [
+        {
+          "t": "2026-12-11T22:47:00Z",
+          "avg": 264426,
+          "max": 264426,
+          "total": 264426
+        },
+        {
+          "t": "2026-12-11T22:48:00Z",
+          "avg": 961339,
+          "max": 961339,
+          "total": 961339
+        },
+        {
+          "t": "2026-12-11T22:49:00Z",
+          "avg": 1910740,
+          "max": 1910740,
+          "total": 1910740
+        },
+        {
+          "t": "2026-12-11T22:50:00Z",
+          "avg": 2822276,
+          "max": 2822276,
+          "total": 2822276
+        },
+        {
+          "t": "2026-12-11T22:54:00Z",
+          "avg": 0,
+          "max": 0,
+          "total": 0
+        }
+      ],
+      "Network Out Total": [
+        {
+          "t": "2026-12-11T22:47:00Z",
+          "avg": 2887618,
+          "max": 2887618,
+          "total": 2887618
+        },
+        {
+          "t": "2026-12-11T22:48:00Z",
+          "avg": 15276863,
+          "max": 15276863,
+          "total": 15276863
+        },
+        {
+          "t": "2026-12-11T22:49:00Z",
+          "avg": 29871155,
+          "max": 29871155,
+          "total": 29871155
+        },
+        {
+          "t": "2026-12-11T22:50:00Z",
+          "avg": 49012794,
+          "max": 49012794,
+          "total": 49012794
+        },
+        {
+          "t": "2026-12-11T22:54:00Z",
+          "avg": 0,
+          "max": 0,
+          "total": 0
+        }
+      ],
+      "Percentage CPU": [
+        {
+          "t": "2026-12-11T22:47:00Z",
+          "avg": 2.885,
+          "max": 3.81,
+          "total": 5.77
+        },
+        {
+          "t": "2026-12-11T22:48:00Z",
+          "avg": 3.15,
+          "max": 4.06,
+          "total": 6.3
+        },
+        {
+          "t": "2026-12-11T22:49:00Z",
+          "avg": 7.825,
+          "max": 7.89,
+          "total": 15.65
+        },
+        {
+          "t": "2026-12-11T22:50:00Z",
+          "avg": 7.225,
+          "max": 7.43,
+          "total": 14.45
+        },
+        {
+          "t": "2026-12-11T22:54:00Z",
+          "avg": 16.475,
+          "max": 23.86,
+          "total": 32.95
+        }
+      ],
+      "CPU Credits Remaining": [
+        {
+          "t": "2026-12-11T22:47:00Z",
+          "avg": 257.22,
+          "max": 257.22,
+          "total": 257.22
+        },
+        {
+          "t": "2026-12-11T22:48:00Z",
+          "avg": 257.46,
+          "max": 257.46,
+          "total": 257.46
+        },
+        {
+          "t": "2026-12-11T22:49:00Z",
+          "avg": 257.7,
+          "max": 257.7,
+          "total": 257.7
+        },
+        {
+          "t": "2026-12-11T22:50:00Z",
+          "avg": 257.7,
+          "max": 257.7,
+          "total": 257.7
+        },
+        {
+          "t": "2026-12-11T22:51:00Z",
+          "avg": null,
+          "max": 0,
+          "total": 0
+        },
+        {
+          "t": "2026-12-11T22:52:00Z",
+          "avg": null,
+          "max": 0,
+          "total": 0
+        },
+        {
+          "t": "2026-12-11T22:53:00Z",
+          "avg": null,
+          "max": 0,
+          "total": 0
+        },
+        {
+          "t": "2026-12-11T22:54:00Z",
+          "avg": null,
+          "max": 0,
+          "total": 0
+        },
+        {
+          "t": "2026-12-11T22:55:00Z",
+          "avg": null,
+          "max": 0,
+          "total": 0
+        }
+      ]
+    }
+  }
+}

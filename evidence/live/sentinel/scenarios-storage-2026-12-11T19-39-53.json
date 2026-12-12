@@ -1,0 +1,14 @@
+{
+    "triggered":  [
+                      {
+                          "at":  "2026-12-11T14:39:53.3718470Z",
+                          "scenario":  "storage",
+                          "what":  "14 anonymous requests to Blob Storage, status codes 409x14"
+                      },
+                      {
+                          "at":  "2026-12-11T14:40:04.9429229Z",
+                          "scenario":  "auth",
+                          "what":  "blob list of container \u0027deploy\u0027 authorised with the ACCOUNT KEY (read-only, key not printed); listed 1 blobs"
+                      }
+                  ]
+}

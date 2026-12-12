@@ -1,0 +1,5 @@
+Nimbus Vault sample notes
+
+- Container access level: Private
+- Downloads: read-only SAS, 15 minutes
+- Unicode check: café, 日本語, ☁️

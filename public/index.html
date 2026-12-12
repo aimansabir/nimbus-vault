@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nimbus Vault</title>
+  <meta name="description" content="Nimbus Vault – secure cloud file storage on Microsoft Azure." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 40'%3E%3Cpath d='M15.6 33.2h-4a6.9 6.9 0 0 1-.4-13.8A11.6 11.6 0 0 1 33.6 16a8.2 8.2 0 0 1 4.6 15.4' fill='none' stroke='%233f86f0' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='24.5' cy='27.5' r='6.6' fill='%237ea6f2'/%3E%3Ccircle cx='24.5' cy='27.5' r='2.2' fill='none' stroke='%231d3a73' stroke-width='1.6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="#/overview" aria-label="Nimbus Vault home">
+      <svg class="brand-logo" viewBox="0 0 48 40" aria-hidden="true">
+        <defs><linearGradient id="nvc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cc4ff"/><stop offset="1" stop-color="#3f86f0"/></linearGradient><radialGradient id="nvd" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#c9dcff"/><stop offset="1" stop-color="#7ea6f2"/></radialGradient></defs>
+        <path d="M15.6 33.2h-4a6.9 6.9 0 0 1-.4-13.8A11.6 11.6 0 0 1 33.6 16a8.2 8.2 0 0 1 4.6 15.4" fill="none" stroke="url(#nvc)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="24.5" cy="27.5" r="6.4" fill="url(#nvd)" stroke="#dbe8ff" stroke-width=".9"/>
+        <g stroke="#2b4f93" stroke-linecap="round" fill="none"><circle cx="24.5" cy="27.5" r="2.1" stroke-width="1.3"/><path d="M21.2 24.2l1.5 1.5M27.8 24.2l-1.5 1.5M21.2 30.8l1.5-1.5M27.8 30.8l-1.5-1.5" stroke-width="1.4"/></g>
+        <g fill="#e8f0ff"><circle cx="24.5" cy="21.6" r=".55"/><circle cx="24.5" cy="33.4" r=".55"/><circle cx="18.6" cy="27.5" r=".55"/><circle cx="30.4" cy="27.5" r=".55"/></g>
+      </svg>
+      <span>Nimbus Vault</span>
+    </a>
+    <div class="gsearch" id="gsearch">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4"/></svg>
+      <input id="gsInput" type="search" placeholder="Search files, incidents, resources…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gsList" aria-label="Search files, incidents and resources" />
+      <span class="kbd" aria-hidden="true"><kbd id="gsMod">Ctrl</kbd><kbd>K</kbd></span>
+      <div class="popover gs-pop" id="gsPop" hidden><ul id="gsList" role="listbox"></ul></div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="menu-wrap">
+      <button class="env-btn" id="envBtn" aria-haspopup="true" aria-expanded="false" title="Where this deployment runs">
+        <svg class="az-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 3h5.1L7.3 21H2.6z" fill="#3a8dff"/><path d="M15.4 6.2 21.4 21h-11l6-3.3-2.6-6.6z" fill="#60b8ff"/></svg>
+        <span id="envLabel">Checking…</span>
+        <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="popover" id="envPop" hidden></div>
+    </div>
+    <div class="menu-wrap">
+      <button class="icon-btn bell" id="bellBtn" aria-haspopup="true" aria-expanded="false" aria-label="Notifications">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20a2 2 0 004 0"/></svg>
+        <i class="bell-dot" id="bellDot" hidden></i>
+      </button>
+      <div class="popover notif-pop" id="bellPop" hidden></div>
+    </div>
+    <span class="topbar-divider" aria-hidden="true"></span>
+    <div class="menu-wrap">
+      <button class="user-chip" id="userBtn" aria-haspopup="true" aria-expanded="false">
+        <span class="avatar" id="userAvatar" aria-hidden="true">?</span>
+        <span class="user-text"><strong id="userName">…</strong><small id="userRole"></small></span>
+        <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="popover user-pop" id="userPop" hidden>
+        <a href="#/settings" class="pop-item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0"/></svg>Account &amp; settings</a>
+        <button class="pop-item" id="themeBtn" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18v18z" class="fill"/><path d="M12 21a9 9 0 100-18 9 9 0 000 18z"/></svg><span id="themeLabel">Switch theme</span></button>
+        <button class="pop-item danger" id="logoutBtn" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="frame">
+    <aside class="sidebar" aria-label="Main navigation">
+      <nav id="nav"></nav>
+      <div class="sidebar-foot">
+        <button class="acct" id="connStatus" aria-haspopup="true" aria-expanded="false" title="Connection to Azure Storage">
+          <span class="acct-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 3h5.1L7.3 21H2.6z" fill="#3a8dff"/><path d="M15.4 6.2 21.4 21h-11l6-3.3-2.6-6.6z" fill="#60b8ff"/></svg><i></i></span>
+          <span class="acct-text"><strong id="acctName">Checking storage…</strong><small id="acctKind">Azure project</small></span>
+          <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="popover acct-pop" id="acctPop" hidden></div>
+        <div class="served"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></svg><span>Served by <strong id="servedBy">—</strong></span></div>
+      </div>
+    </aside>
+
+    <div class="shell">
+      <div class="banner banner-warn" id="recoveryBanner" role="status" hidden>Recovery mode: files are served read-only from the replicated secondary storage account. Uploads and changes are disabled.</div>
+      <div class="banner banner-bad" id="restrictionBanner" role="status" hidden></div>
+      <main id="main" tabindex="-1">
+        <div id="view"></div>
+      </main>
+    </div>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>
