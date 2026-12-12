@@ -21,28 +21,29 @@
 
     <svg class="diagram" viewBox="0 0 520 440" role="presentation">
       <defs>
-        <radialGradient id="hubGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4f86ff" stop-opacity=".45" /><stop offset="1" stop-color="#4f86ff" stop-opacity="0" /></radialGradient>
+        <radialGradient id="hubGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4f86ff" stop-opacity=".42" /><stop offset="1" stop-color="#4f86ff" stop-opacity="0" /></radialGradient>
         <linearGradient id="hubFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f62e0" /><stop offset="1" stop-color="#5b3fd6" /></linearGradient>
       </defs>
-      <circle class="ring-dash" cx="260" cy="222" r="205" />
-      <circle class="orbit" cx="260" cy="222" r="158" />
-      <circle class="ring" cx="260" cy="222" r="92" />
-      <line class="spoke" x1="260" y1="222" x2="260" y2="64" style="animation-delay:-0.0s" />
-      <line class="spoke" x1="260" y1="222" x2="410" y2="173" style="animation-delay:-0.6s" />
-      <line class="spoke" x1="260" y1="222" x2="353" y2="350" style="animation-delay:-1.2s" />
-      <line class="spoke" x1="260" y1="222" x2="167" y2="350" style="animation-delay:-1.8s" />
-      <line class="spoke" x1="260" y1="222" x2="110" y2="173" style="animation-delay:-2.4s" />
-      <circle cx="260" cy="222" r="110" fill="url(#hubGlow)" />
+      <ellipse class="ring-dash" cx="260" cy="220" rx="236" ry="206" />
+      <ellipse class="orbit" cx="260" cy="220" rx="172" ry="150" />
+      <circle cx="260" cy="220" r="112" fill="url(#hubGlow)" />
+      <line class="spoke" x1="260" y1="158" x2="260" y2="70" style="animation-delay:-0.00s" />
+      <line class="spoke" x1="314" y1="189" x2="409" y2="145" style="animation-delay:-0.27s" />
+      <line class="spoke" x1="314" y1="251" x2="409" y2="295" style="animation-delay:-0.54s" />
+      <line class="spoke" x1="260" y1="282" x2="260" y2="370" style="animation-delay:-0.81s" />
+      <line class="spoke" x1="206" y1="251" x2="111" y2="295" style="animation-delay:-1.08s" />
+      <line class="spoke" x1="206" y1="189" x2="111" y2="145" style="animation-delay:-1.35s" />
       <g class="hub">
-        <circle cx="260" cy="222" r="56" fill="url(#hubFill)" />
-        <path transform="translate(-2 -6)" d="M238 240h46a13 13 0 0 0 2-25.8A18.5 18.5 0 0 0 250.1 219 10.4 10.4 0 0 0 238 240z" />
-        <text x="260" y="258">Azure</text>
+        <circle cx="260" cy="220" r="58" fill="url(#hubFill)" />
+        <path transform="translate(-2 -8)" d="M238 240h46a13 13 0 0 0 2-25.8A18.5 18.5 0 0 0 250.1 219 10.4 10.4 0 0 0 238 240z" />
+        <text x="260" y="254">Azure</text>
       </g>
-      <g class="node n1"><rect x="192" y="38" width="136" height="52" rx="12" /><circle class="dot" cx="208" cy="64" r="4" /><text x="220" y="61">Network</text><text class="sub" x="220" y="77">Load Balancer</text></g>
-      <g class="node n2"><rect x="342" y="147" width="136" height="52" rx="12" /><circle class="dot" cx="358" cy="173" r="4" /><text x="370" y="170">Security</text><text class="sub" x="370" y="186">Defender · Sentinel</text></g>
-      <g class="node n3"><rect x="285" y="324" width="136" height="52" rx="12" /><circle class="dot" cx="301" cy="350" r="4" /><text x="313" y="347">Recovery</text><text class="sub" x="313" y="363">Versions · Soft delete</text></g>
-      <g class="node n4"><rect x="99" y="324" width="136" height="52" rx="12" /><circle class="dot" cx="115" cy="350" r="4" /><text x="127" y="347">Storage</text><text class="sub" x="127" y="363">Blob · Table</text></g>
-      <g class="node n5"><rect x="42" y="147" width="136" height="52" rx="12" /><circle class="dot" cx="58" cy="173" r="4" /><text x="70" y="170">Compute</text><text class="sub" x="70" y="186">2 Linux VMs</text></g>
+      <g class="node n1"><rect x="187" y="44" width="146" height="52" rx="12" /><circle class="dot" cx="204" cy="70" r="4" /><text x="217" y="67">Network</text><text class="sub" x="217" y="83">Load Balancer</text></g>
+      <g class="node n2"><rect x="336" y="119" width="146" height="52" rx="12" /><circle class="dot" cx="353" cy="145" r="4" /><text x="366" y="142">Security</text><text class="sub" x="366" y="158">Defender · Key Vault</text></g>
+      <g class="node n6"><rect x="336" y="269" width="146" height="52" rx="12" /><circle class="dot" cx="353" cy="295" r="4" /><text x="366" y="292">Monitoring</text><text class="sub" x="366" y="308">Sentinel · Log Analytics</text></g>
+      <g class="node n4"><rect x="187" y="344" width="146" height="52" rx="12" /><circle class="dot" cx="204" cy="370" r="4" /><text x="217" y="367">Storage</text><text class="sub" x="217" y="383">Blob · Table</text></g>
+      <g class="node n3"><rect x="38" y="269" width="146" height="52" rx="12" /><circle class="dot" cx="55" cy="295" r="4" /><text x="68" y="292">Recovery</text><text class="sub" x="68" y="308">Versions · Soft delete</text></g>
+      <g class="node n5"><rect x="38" y="119" width="146" height="52" rx="12" /><circle class="dot" cx="55" cy="145" r="4" /><text x="68" y="142">Compute</text><text class="sub" x="68" y="158">2 Linux VMs</text></g>
     </svg>
 
     <div>
