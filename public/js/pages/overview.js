@@ -14,7 +14,7 @@ export function activityList(events, { showUser = false } = {}) {
 
 // ---- Overview widgets (all values come from /api/overview; nothing is invented) ----
 const KIND_COLOR = { image: "#4f8cff", document: "#3ccf7f", media: "#b07cff", archive: "#f5b93e", other: "#8a9bbd" };
-const TIER_COLOR = { Hot: "#ff7a59", Cool: "#4f8cff", Cold: "#7fc8ff", Archive: "#8a9bbd", Unknown: "#5b6b8a" };
+const TIER_COLOR = { Hot: "#4f7fd9", Cool: "#7aa7e8", Cold: "#9fbbe0", Archive: "#8a9bbd", Unknown: "#5b6b8a" };
 
 function ring(parts, centre, sub) {
   const total = parts.reduce((a, p) => a + p.value, 0);

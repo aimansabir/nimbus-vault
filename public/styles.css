@@ -1073,3 +1073,22 @@ h2 { font-size: 1rem; margin-bottom: .6rem; }
 .topbar .icon-btn { width: 34px; height: 34px; }
 .topbar-divider { height: 24px; }
 .kbd kbd { font-size: .66rem; padding: .06rem .34rem; }
+
+/* Tables never clip: compact row actions, optional columns, sideways scroll as a last resort */
+.table-frame { overflow-x: auto; }
+.files-table:not(.show-owner) .col-owner { display: none; }
+.files-table td.row-actions { white-space: nowrap; width: 1%; }
+.files-table .act { width: 28px; height: 28px; border-radius: 7px; }
+.files-table .act .ico { width: 16px; height: 16px; }
+.files-table td.row-actions > .icon-btn { margin: 0 0 0 .05rem; }
+.table th, .table td { padding: .6rem .7rem; }
+.table { font-size: .88rem; }
+.table th { font-size: .72rem; }
+@media (max-width: 1440px) { .files-table .col-type { display: none; } }
+.list-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.list-foot p { margin: .6rem 0 0; }
+.link-btn { font: inherit; background: none; border: 0; padding: 0; margin-top: .6rem; color: var(--info); cursor: pointer; display: inline-flex; gap: .35rem; align-items: center; font-weight: 600; }
+.link-btn .ico { width: 15px; height: 15px; }
+.link-btn:hover { text-decoration: underline; }
+.perm-list { display: flex; flex-wrap: wrap; gap: .35rem; }
+.perm-list code { font-family: var(--mono); font-size: .76rem; padding: .18rem .5rem; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); white-space: nowrap; }

@@ -49,7 +49,7 @@ export async function render(root) {
           ${row("Roles", "", `<div class="pill-row">${u.roles.map((r) => badge(ROLE_LABEL[r] || r, r === "admin" ? "info" : "neutral")).join("")}</div>`)}
         </div>
         <div class="set-group"><h3>Permissions</h3><p class="muted">The effective permissions granted to your account. The server checks them on every request.</p>
-          <div class="value-box mono small">${[...session.permissions].map(esc).join(", ")}</div>
+          <div class="perm-list">${[...session.permissions].map((p) => `<code>${esc(p)}</code>`).join("")}</div>
         </div>`;
       $("#copyId", body).onclick = async () => toast((await copyText(u.key)) ? "Account ID copied" : "Copy failed", "ok");
       return;

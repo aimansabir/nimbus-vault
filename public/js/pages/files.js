@@ -42,12 +42,12 @@ export async function render(root) {
           <button class="icon-btn" id="refresh" aria-label="Refresh" title="Refresh">${ico("refresh")}</button>
         </div>
         <div class="table-frame"><div id="list">${loading(4)}</div></div>
-        <p class="muted small" id="listFoot"></p>
+        <div class="list-foot"><p class="muted small" id="listFoot"></p><button class="link-btn small" id="trashLink" type="button" hidden></button></div>
       </section>
       <div class="modal-backdrop" id="panelBackdrop" hidden></div>
       <aside class="card side-panel file-modal" id="panel" role="dialog" aria-modal="true" aria-label="File details" hidden></aside>
     </div>
-    <section class="card">
+    <section class="card" id="trashCard">
       <h2>Recently deleted</h2>
       <div id="trash">${loading(1)}</div>
     </section>`;
@@ -112,7 +112,7 @@ export async function render(root) {
       $("#list", root).innerHTML = st.files.length ? empty("No matching files", "Try another search or filter.") : empty("No files yet", "Upload your first file above.");
       return;
     }
-    $("#list", root).innerHTML = `<table class="table files-table">
+    $("#list", root).innerHTML = `<table class="table files-table${st.all ? " show-owner" : ""}">
       <thead><tr><th scope="col">Name</th><th scope="col" class="col-type">Type</th><th scope="col">Scan status</th><th scope="col">Size</th><th scope="col" class="col-owner">Owner</th><th scope="col">Modified</th><th scope="col" class="col-actions">Actions</th></tr></thead>
       <tbody>${files.map((f) => `<tr data-id="${esc(f.id)}" class="selectable${st.sel === f.id ? " is-selected" : ""}">
         <td><div class="fname">${fileIcon(f.name)}<span title="${esc(f.name)}">${esc(f.name)}</span>${f.scope === "shared" ? badge("Shared library", "neutral") : ""}</div></td>
@@ -250,6 +250,9 @@ export async function render(root) {
   }
 
   function renderTrash(t) {
+    const link = $("#trashLink", root);
+    link.hidden = !t.items.length;
+    link.innerHTML = `${ico("trash")} Recently deleted (${t.items.length}) ↓`;
     if (!t.items.length) {
       const sd = t.softDelete;
       $("#trash", root).innerHTML = `<p class="muted">Nothing here. ${t.versioningDetected ? "Blob versioning keeps previous versions of deleted files." : sd?.enabled ? `Soft delete keeps deleted files for ${sd.days} days.` : "Soft delete and versioning appear to be off – deletions would be permanent."}</p>`;
@@ -473,6 +476,7 @@ export async function render(root) {
   }
 
   await load();
+  $("#trashLink", root).addEventListener("click", () => $("#trashCard", root).scrollIntoView({ behavior: "smooth", block: "start" }));
   // The file details open as a popup: Escape or a click outside closes it.
   backdropEl.addEventListener("click", () => closePanel());
   const onKey = (e) => { if (e.key === "Escape" && st.sel && !document.querySelector("dialog[open]")) closePanel(); };
